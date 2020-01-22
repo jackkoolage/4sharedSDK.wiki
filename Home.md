@@ -15,6 +15,79 @@
 
 
 # List of functions:
+**Account(Mine)**
+1. UserInfo
+1. UpdateUserInfo
+1. GetAvatarPicture
+1. SetAvatarPicture
+**Comment**
+1. ListComments
+1. Create
+1. Delete
+1. Reply
+1. ReportAsSpam
+1. UnReportAsSpam
+**Data**
+1. SearchRoot
+1. EmptyRecycleBin
+1. ListRoot
+1. RootID
+1. RecycleBinID
+1. ListRecycleBin
+1. RestoreRecycleBin
+1. GetLinkForFile
+**File**
+1. Upload
+1. UploadLargeFile
+1. Update
+1. UpdateLargeFile
+1. Copy
+1. CopyMultiple
+1. Move
+1. MoveMultiple
+1. Trash
+1. UnTrash
+1. TrashMultiple
+1. Delete
+1. DeleteMultiple
+1. Metadata
+1. EditMetadata
+1. ChangePrivacy
+1. Rename
+1. Download
+1. DownloadLargeFile
+1. DownloadAsStream
+1. ImportToMyAccount
+1. ThumbnailUrl
+1. UnZip
+1. Exists
+**Folder**
+1. Password
+1. SetDescription
+1. ChangePermission
+1. ChangePrivacy
+1. Search
+1. ListSubFiles
+1. ListSubFolders
+1. Create
+1. Copy
+1. CopyMultiple
+1. Move
+1. MoveMultiple
+1. UnTrash
+1. Trash
+1. Delete
+1. DeleteMultiple
+1. TrashMultiple
+1. Rename
+1. Metadata
+1. Exists
+1. ExistsInTargetFolder
+**User**
+1. SearchFiles
+1. Metadata
+1. AvatarPicture
+1. ListFilesRelatedToFile
 
 
 # CodeMap:
