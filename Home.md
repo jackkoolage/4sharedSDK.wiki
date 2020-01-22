@@ -16,8 +16,8 @@
 
 # List of functions:
 **Token**
-Login
-Register
+1. Login
+1. Register
 
 **Account(Mine)**
 1. UserInfo
