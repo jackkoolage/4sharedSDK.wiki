@@ -100,7 +100,7 @@
 
 
 # CodeMap:
-![codemap](https://i.postimg.cc/fLf9xf0d/fs-codemap.png)
+![codemap](https://i.postimg.cc/yNZ3JPGW/4s-codemap.png)
 
 
 # Code simple:
