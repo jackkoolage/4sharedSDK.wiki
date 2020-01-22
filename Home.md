@@ -15,6 +15,10 @@
 
 
 # List of functions:
+**Token**
+Login
+Register
+
 **Account(Mine)**
 1. UserInfo
 1. UpdateUserInfo
