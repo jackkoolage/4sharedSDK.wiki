@@ -1,7 +1,27 @@
-Welcome to the 4sharedSDK wiki!
+## 4sharedSDK
+
+`Download:`[https://github.com/jackkoolage/4sharedSDK/releases](https://github.com/jackkoolage/4sharedSDK/releases)<br>
+`NuGet:`
+[![NuGet](https://img.shields.io/nuget/v/DeQmaTech.4sharedSDK.svg?style=flat-square&logo=nuget)](https://www.nuget.org/packages/DeQmaTech.4sharedSDK)<br>
 
 
+# Features:
+* Assemblies for .NET 4.5.2 and .NET Standard 2.0 and .NET Core 2.1
+* Just one external reference (Newtonsoft.Json)
+* Easy installation using NuGet
+* Upload/Download tracking support
+* Proxy Support
+* Upload/Download cancellation support
 
+
+# List of functions:
+
+
+# CodeMap:
+![codemap](https://i.postimg.cc/fLf9xf0d/fs-codemap.png)
+
+
+# Code simple:
 ```vb
 'first login (one time only)
 
