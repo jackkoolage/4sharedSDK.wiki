@@ -222,8 +222,7 @@ Imports FourSharedSDK.utilitiez
         Dim getRootId= Await Clnt.Account.UserInfo()
         Dim rslt = Await Clnt.Data.ListRoot(getRootId.rootFolderId, 100, 0)
         PropertyGrid1.SelectedObject = rslt.CurrentFolderOptions.Settings
-        DataGridView1.Rows.Add(rslt.FilesFoldersList.UsedSpace)
-        DataGridView1.Rows.Add(rslt.FilesFoldersList.DailyTrafficUsage)
+        DataGridView1.Rows.Add(rslt.FilesFoldersList.UsedSpace, rslt.FilesFoldersList.DailyTrafficUsage)
 
         For Each onz In rslt.FilesFoldersList.FoldersList
             DataGridView1.Rows.Add(onz.name, onz.Privacy.ToString, onz.id, ConvSze(onz.size), onz.CreatedDate)
@@ -258,50 +257,13 @@ Imports FourSharedSDK.utilitiez
     End Sub
 
     Async Sub UploadLargeFile()
-        Dim frm As New DeQma.FileFolderDialogs.VistaOpenFileDialog With {.Multiselect = False}
-        If frm.ShowDialog = DialogResult.OK AndAlso Not String.IsNullOrEmpty(frm.FileName) Then
-
-            Dim UploadCancellationToken As New Threading.CancellationTokenSource()
-            Dim _ReportCls As New Progress(Of FourSharedSDK.ReportStatus)(Sub(ReportClass As FourSharedSDK.ReportStatus)
-                                                                              Label1.Text = String.Format("{0}/{1}", ConvSze(ReportClass.BytesTransferred), ConvSze(ReportClass.TotalBytes))
-                                                                              ProgressBar1.Value = CInt(ReportClass.ProgressPercentage)
-                                                                              Label2.Text = If(CStr(ReportClass.TextStatus) Is Nothing, "Uploading...", CStr(ReportClass.TextStatus))
-                                                                          End Sub)
             Dim sze = New IO.FileInfo(frm.FileName).Length
             Dim rslt = Await Clnt.Files.UploadLargeFile(frm.FileName, UploadTypes.FilePath, "Dir_id", IO.Path.GetFileName(frm.FileName), sze, _ReportCls, UploadCancellationToken.Token)
-            PropertyGrid1.SelectedObject = rslt
-        End If
     End Sub
 
     Async Sub FileUpdate()
-        Dim frm As New DeQma.FileFolderDialogs.VistaOpenFileDialog With {.Multiselect = False}
-        If frm.ShowDialog = DialogResult.OK AndAlso Not String.IsNullOrEmpty(frm.FileName) Then
-
-            Dim UploadCancellationToken As New Threading.CancellationTokenSource()
-            Dim _ReportCls As New Progress(Of FourSharedSDK.ReportStatus)(Sub(ReportClass As FourSharedSDK.ReportStatus)
-                                                                              Label1.Text = String.Format("{0}/{1}", ConvSze(ReportClass.BytesTransferred), ConvSze(ReportClass.TotalBytes))
-                                                                              ProgressBar1.Value = CInt(ReportClass.ProgressPercentage)
-                                                                              Label2.Text = If(CStr(ReportClass.TextStatus) Is Nothing, "Uploading...", CStr(ReportClass.TextStatus))
-                                                                          End Sub)
             Dim rslt = Await Clnt.Files.Update(frm.FileName, UploadTypes.FilePath, "File_id", "Dir_id", IO.Path.GetFileName(frm.FileName), _ReportCls, UploadCancellationToken.Token)
             PropertyGrid1.SelectedObject = rslt
-        End If
-    End Sub
-
-    Async Sub UpdateLargeFile()
-        Dim frm As New DeQma.FileFolderDialogs.VistaOpenFileDialog With {.Multiselect = False}
-        If frm.ShowDialog = DialogResult.OK AndAlso Not String.IsNullOrEmpty(frm.FileName) Then
-
-            Dim UploadCancellationToken As New Threading.CancellationTokenSource()
-            Dim _ReportCls As New Progress(Of FourSharedSDK.ReportStatus)(Sub(ReportClass As FourSharedSDK.ReportStatus)
-                                                                              Label1.Text = String.Format("{0}/{1}", ConvSze(ReportClass.BytesTransferred), ConvSze(ReportClass.TotalBytes))
-                                                                              ProgressBar1.Value = CInt(ReportClass.ProgressPercentage)
-                                                                              Label2.Text = If(CStr(ReportClass.TextStatus) Is Nothing, "Uploading...", CStr(ReportClass.TextStatus))
-                                                                          End Sub)
-            Dim sze = New IO.FileInfo(frm.FileName).Length
-            Dim rslt = Await Clnt.Files.UpdateLargeFile(frm.FileName, UploadTypes.FilePath, "File_id", "Dir_id", IO.Path.GetFileName(frm.FileName), sze, _ReportCls, UploadCancellationToken.Token)
-            PropertyGrid1.SelectedObject = rslt
-        End If
     End Sub
 
     Async Sub ThumbnailUrl()
