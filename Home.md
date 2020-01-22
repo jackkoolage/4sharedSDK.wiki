@@ -3,14 +3,14 @@ Welcome to the 4sharedSDK wiki!
 
 
 ```vb
-first login (one time only)
+'first login (one time only)
 
     Async Sub Login_Base64()
         Dim lgnBase64 = Await FourSharedSDK.GetToken.Login_Base64("JackKoolage@go.com", "123456")
         PropertyGrid1.SelectedObject = (lgnBase64)
     End Sub
 
-Set your client
+'Set your client
     Dim Clnt As FourSharedSDK.IClient = New FourSharedSDK.FClient(lgnBase64, Nothing)
 
 
